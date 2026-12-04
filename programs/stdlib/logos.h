@@ -24,10 +24,6 @@ void spin(unsigned int iterations);  // Busy-wait without giving up the CPU
 void* memset(void* ptr, int c, size_t size);
 void* memcpy(void* dest, const void* src, size_t len);
 void exit(int status) __attribute__((noreturn)); // Releases all locks
-// Release, then sleep (typical -EDEADLK response)
-void backoff(unsigned int ticks) {
-  release_all();
-  sleep(ticks);
-}
+void backoff(unsigned int ticks); // Release, then sleep (typical -EDEADLK response)
 
 #endif

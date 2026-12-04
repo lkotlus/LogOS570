@@ -108,7 +108,7 @@ int resource_acquire(int id, int count) {
   }
 
 #if LOGOS_REJECT_DEADLOCKS
-  if (resource_would_deadlock(task, id, count)); {
+  if (resource_would_deadlock(task, id, count)) {
     return -EDEADLK;
   }
 #endif

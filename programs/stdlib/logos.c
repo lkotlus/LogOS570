@@ -109,3 +109,9 @@ void* memcpy(void* dest, const void* src, size_t len) {
   }
   return dest;
 }
+
+// Backoff for deadlock prevention
+void backoff(unsigned int ticks) {
+  release_all();
+  sleep(ticks);
+}

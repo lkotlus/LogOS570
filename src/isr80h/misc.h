@@ -8,5 +8,6 @@ void* isr80h_command3_getpid(struct interrupt_frame* frame);
 void* isr80h_command4_acquire(struct interrupt_frame* frame);
 void* isr80h_command5_release(struct interrupt_frame* frame);
 void* isr80h_command6_exit(struct interrupt_frame* frame);
+void* isr80h_command7_release_all(struct interrupt_frame* frame);
 
 #endif

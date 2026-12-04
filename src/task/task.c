@@ -58,6 +58,7 @@ struct task* task_get_next() {
   return current_task->next;
 }
 
+// STUDENT CHANGE: fixes next->prev and handles removing the last task
 static void task_list_remove(struct task* task) {
   if (task == current_task) {
     struct task* next = task_get_next();
@@ -112,6 +113,7 @@ int task_switch(struct task* task) {
   return 0;
 }
 
+// STUDENT CHANGE: changed to mark the first task as RUNNING 
 void task_run_first_ever_task() {
   if (!current_task) {
     panic("task_run_first_ever_task(): No current task exists!\\n");
@@ -210,13 +212,15 @@ void* task_get_stack_item(struct task* task, int index) {
 // Timer ticks since the PIT was started. Only written by the timer interrupt.
 static volatile uint32_t task_ticks = 0;
 
+// STUDENT CHANGE: gets the ticks of a task
 uint32_t task_get_ticks() { return task_ticks; }
 
+// STUDENT CHANGE: lets us check the state of a task
 static int task_is_runnable(struct task* task) {
   return task->state == TASK_READY || task->state == TASK_RUNNING;
 }
 
-// Walks the list one time to find the next runnable task
+// STUDENT CHANGE: walks the list one time to find the next runnable task
 static struct task* task_find_next_runnable() {
   if (!task_head) {
     return 0;
@@ -234,7 +238,7 @@ static struct task* task_find_next_runnable() {
   return 0;
 }
 
-// Called on every timer tick, in both user and idle context. Wakes sleepers.
+// STUDENT CHANGE: called on every timer tick, in both user and idle context. Wakes sleepers.
 void task_tick() {
   task_ticks++;
 
@@ -247,7 +251,7 @@ void task_tick() {
   }
 }
 
-// Switch to the next runnable task without returning
+// STUDENT CHANGE: switch to the next runnable task without returning
 void task_next() {
   struct task* next = task_find_next_runnable();
 
@@ -265,7 +269,7 @@ void task_next() {
   task_return(&next->registers);
 }
 
-// Puts the current task to sleep for a set number of ticks and runs soemthing else.
+// STUDENT CHANGE: puts the current task to sleep for a set number of ticks and runs soemthing else.
 void task_sleep_current(uint32_t ticks) {
   struct task* task = task_current();
 

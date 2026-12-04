@@ -28,6 +28,8 @@ restore_general_purpose_registers:
     add esp, 4
     ret
 
+; STUDENT CHANGE: modified to restore the saved EFLAGS 
+; and push the registers pointer correctly
 task_return:
     mov ebp, esp
     mov ebx, [ebp+4]
@@ -48,6 +50,7 @@ task_return:
     add esp, 4
     iretd
 
+; STUDENT CHANGE: created for waiting
 task_idle_wait:
     sti
     hlt

@@ -17,13 +17,14 @@ static void process_init(struct process* process) {
   memset(process, 0, sizeof(struct process));
 }
 
+// STUDENT CHANGE: modified follows the current task instead of a global
 struct process* process_current() {
   struct task* task = task_current();
   return task ? task->process : 0;
 }
 
-// Free a process and its task, works as either exit (from running process) or
-// kill (from another process/the kernel)
+// STUDENT CHANGE: Free a process and its task, works as either exit 
+// (from running process) or kill (from another process/the kernel)
 void process_terminate(struct process* process, int status) {
   struct task* task = process->task;
 
@@ -111,6 +112,7 @@ out:
   return res;
 }
 
+// STUDENT CHANGE: fixed the ISERR check
 int process_load_for_slot(const char* filename, struct process** process,
                           int process_slot) {
   int res = 0;

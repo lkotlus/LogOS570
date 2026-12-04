@@ -22,6 +22,7 @@ idt_load:
     pop ebp
     ret
 
+; STUDENT CHANGE: timer interrupt
 int20h:
     pushad
     push esp

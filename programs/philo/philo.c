@@ -13,10 +13,19 @@ int main() {
   int right = (pid + 1) % PHILOSOPHERS;
 
   for (int meal = 1;; meal++) {
-    lock(left);
-    printf("P%d: took fork %d, wants fork %d\n", pid, left, right);
-    sleep(20);
-    lock(right);
+    // Infinite deadlock backoff loop
+    for (;;) {
+      if (lock(left) == 0) {
+        printf("P%d: took fork %d, wants fork %d\n", pid, left, right);
+        sleep(20);
+        if (lock(right) == 0) {
+          break;
+        }
+      }
+      printf("P%d: would deadlock, putting fork %d down\n", pid, left);
+      backoff(15 + pid * 5);
+    }
+
     printf("P%d: eating (meal %d)\n", pid, meal);
     sleep(30);
     unlock(right);

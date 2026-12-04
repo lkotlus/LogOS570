@@ -23,6 +23,7 @@ struct registers {
 struct process;
 struct interrupt_frame;
 
+// STUDENT CHANGE: add task state enum
 enum task_state {
   TASK_READY = 0, // Waiting its turn for the CPU (can run)
   TASK_RUNNING,   // Currently on the CPU
@@ -30,6 +31,7 @@ enum task_state {
   TASK_BLOCKED    // Waiting on a resource
 };
 
+// STUDENT CHANGE: added state, wake_tick, held[], waiting_on, and waiting_count
 struct task {
   struct paging_4gb_chunk* page_directory;
   struct registers registers;

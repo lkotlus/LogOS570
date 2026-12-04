@@ -11,17 +11,27 @@ int main() {
   int pid = getpid();
   int first = (pid % 2 == 0) ? 0 : 1;
   int second = 1 - first;
+  unsigned int avoided = 0;
 
   for (unsigned int round = 1;; round++) {
-    lock(first);
-    spin(WINDOW);
-    lock(second);
+    // Infinite deadlock backoff loop
+    for (;;) {
+      if (lock(first) == 0) {
+        spin(WINDOW);
+        if (lock(second) == 0) {
+          break;
+        }
+      }
+      avoided++;
+      backoff(1 + pid);
+    }
+
     spin(WORK);
     unlock(second);
     unlock(first);
 
     if (round % 50 == 0) {
-      printf("T%d: %u rounds\n", pid, round);
+      printf("T%d: %u rounds, %u deadlocks avoided\n", pid, round, avoided);
     }
   }
 }

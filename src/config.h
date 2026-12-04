@@ -33,16 +33,16 @@
 
 #define LOGOS_KEYBOARD_BUFFER_SIZE 1024
 
-// Round-robin time slice at 10ms
+// STUDENT CHANGE: Round-robin time slice at 10ms
 #define LOGOS_TIMER_HZ 100
 
-// How many lockable resources we have
+// STUDENT CHANGE: How many lockable resources we have
 #define LOGOS_MAX_RESOURCES 8
 
-// Print every lock/unlock/block (1 = on, 0 = off)
+// STUDENT CHANGE: Print every lock/unlock/block (1 = on, 0 = off)
 #define LOGOS_TRACE_RESOURCES 1
 
-// Which test scenario kernel_main loads (programs/<name>/<name>.c)
+// STUDENT CHANGE: Which test scenario kernel_main loads (programs/<name>/<name>.c)
 #define LOGOS_SCENARIO_CONTROL 0      // 3 tasks: never deadlocks
 #define LOGOS_SCENARIO_ABBA 1         // 2 tasks: always deadlocks in the first cycle
 #define LOGOS_SCENARIO_RACY 2         // 2 tasks: eventually deadlocks
@@ -51,6 +51,10 @@
 #define LOGOS_SCENARIO_POOL 5         // 3 tasks: deadlocks with no second resource (3-unit pool)
 #define LOGOS_SCENARIO_SAFECYCLE 6    // 3 tasks: wait-for cycle that isn't deadlock due to multiple resources
 
+// STUDENT CHANGE: set the scenario
 #define LOGOS_SCENARIO LOGOS_SCENARIO_PHILO
+
+// STUDENT CHANGE: do we reject deadlock? True 1, false 0.
+#define LOGOS_REJECT_DEADLOCKS 1
 
 #endif

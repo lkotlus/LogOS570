@@ -29,6 +29,7 @@ void idt_set(int interrupt_no, void* address) {
   desc->offset_2 = (uint32_t)address >> 16;
 }
 
+// STUDENT CHANGE: no more annoying print
 void int21h_handler() {
   // print("Keyboard pressed!\n");
   outb(0x20, 0x20);
@@ -36,6 +37,7 @@ void int21h_handler() {
 
 void no_interrupt_handler() { outb(0x20, 0x20); }
 
+// STUDENT CHANGE: added the timer interrupt (0x20)
 void idt_init() {
   memset(idt_descriptors, 0, sizeof(idt_descriptors));
   idtr_descriptor.limit = sizeof(idt_descriptors) - 1;
@@ -85,7 +87,7 @@ void isr80h_register_command(int command_id, ISR80H_COMMAND command) {
   isr80h_commands[command_id] = command;
 }
 
-// Timer interrupt (drives the RR scheduler)
+// STUDENT CHANGE: Timer interrupt (drives the RR scheduler)
 void int20h_handler(struct interrupt_frame* frame) {
   kernel_page();
 

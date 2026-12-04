@@ -45,7 +45,7 @@ void terminal_putchar(int x, int y, char c, char colour) {
   video_mem[(y * VGA_WIDTH) + x] = terminal_make_char(c, colour);
 }
 
-// Move all rows up by one (thus removing the top),
+// STUDENT CHANGE: Move all rows up by one (thus removing the top),
 // blank the bottom row.
 static void terminal_scroll() {
   for (int y = 1; y < VGA_HEIGHT; y++) {
@@ -59,6 +59,7 @@ static void terminal_scroll() {
   terminal_row = VGA_HEIGHT - 1;
 }
 
+// STUDENT_CHANGE: scroll if necessary
 void terminal_writechar(char c, char colour) {
   if (c == '\n') {
     terminal_row += 1;
@@ -116,7 +117,7 @@ void print_int(int value) {
 
 void panic(const char* msg) {
   print(msg);
-  while (1) {
+  for (;;) {
   }
 }
 
@@ -125,6 +126,7 @@ void kernel_page() {
   paging_switch(kernel_chunk);
 }
 
+// STUDENT CHANGE: add scenario struct
 struct scenario {
   const char* name;
   const char* path;
@@ -162,6 +164,7 @@ static void load_scenario(int index) {
   }
 }
 
+// STUDENT CHANGE: now loads the deadlocking scenario
 void kernel_main() {
   // Terminal
   terminal_initialize();
@@ -201,6 +204,6 @@ void kernel_main() {
 
   task_run_first_ever_task();
 
-  while (1) {
+  for (;;) {
   }
 }

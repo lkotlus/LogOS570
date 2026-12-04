@@ -10,6 +10,7 @@
 #define ERDONLY 6
 #define EUNIMP 7
 #define EISTKN 8
-#define ENOTOWNER 9
+#define ENOTOWNER 9 // STUDENT CHANGE: not owner error
+#define EDEADLK 10 // STUDENT CHANGE: deadlock error
 
 #endif

@@ -159,7 +159,7 @@ int fat16_get_total_items_for_directory(struct disk* disk,
     goto out;
   }
 
-  while (1) {
+  for (;;) {
     if (diskstreamer_read(stream, &item, sizeof(item)) != LOGOS_ALL_OK) {
       res = -EIO;
       goto out;
@@ -251,6 +251,7 @@ out:
   return res;
 }
 
+// STUDENT CHANGE: limits the copy to the field length, fixes 8-character file names
 void fat16_to_proper_string(char** out, const char* in, int size) {
   for (int i = 0; i < size && in[i] != 0x00 && in[i] != 0x20; i++) {
     **out = in[i];
@@ -259,6 +260,7 @@ void fat16_to_proper_string(char** out, const char* in, int size) {
   **out = 0x00;
 }
 
+// STUDENT CHANGE: passes the field sizes
 void fat16_get_full_relative_filename(struct fat_directory_item* item,
                                       char* out, int max_len) {
   memset(out, 0x00, max_len);

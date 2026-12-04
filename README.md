@@ -12,6 +12,8 @@ To view a particular scenario, go into `src/config.h` and change the following c
 #define LOGOS_SCENARIO_SAFECYCLE 6    // 3 tasks: wait-for cycle that isn't deadlock due to multiple resources
 
 #define LOGOS_SCENARIO [SCENARIO_HERE]
+
+#define LOGOS_REJECT_DEADLOCKS [1 or 0 for true or false]
 ```
 
 For example, to run the control scenario, you would change the `LOGOS_SCENARIO` to:

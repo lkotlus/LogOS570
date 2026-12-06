@@ -152,7 +152,7 @@ static int resource_sim_can_finish(struct task* task, struct task* requester,
   return count <= work[id];
 }
 
-// Deadlock detection. We run the Banker's Algorithm to get the safety of a
+// Deadlock detection. We run a sort of Banker's Algorithm to get the safety of a
 // given request. If a task can't ever finish, it's deadlocked. If a deadlock
 // appears, the requester is in it. Return 1 if blocking would deadlock.
 static int resource_would_deadlock(struct task* requester, int id, int count) {

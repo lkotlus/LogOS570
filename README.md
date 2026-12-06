@@ -29,3 +29,6 @@ And to do Dining Philosophers, you would:
 ```
 
 To view the results, `make clean; make`, and then `make run-os`. It is highly important to `make clean` prior to `make`, as `make` does not always account for changes in header files. If you would like to take advantage of QEMU commands such as `pause` and `cont` to pause and continue the VM and observe resource states, use `make run-ossh` to have a QEMU shell.
+
+### Assignment Compliance
+Any function created or modified for deadlocking is marked with `STUDENT CHANGED` and an explanation.

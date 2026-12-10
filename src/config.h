@@ -52,7 +52,7 @@
 #define LOGOS_SCENARIO_SAFECYCLE 6    // 3 tasks: wait-for cycle that isn't deadlock due to multiple resources
 
 // STUDENT CHANGE: set the scenario
-#define LOGOS_SCENARIO LOGOS_SCENARIO_PHILO
+#define LOGOS_SCENARIO LOGOS_SCENARIO_RACY
 
 // STUDENT CHANGE: do we reject deadlock? True 1, false 0.
 #define LOGOS_REJECT_DEADLOCKS 1

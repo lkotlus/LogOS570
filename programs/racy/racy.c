@@ -11,19 +11,25 @@ int main() {
   int pid = getpid();
   int first = (pid % 2 == 0) ? 0 : 1;
   int second = 1 - first;
-  unsigned int avoided = 0;
 
-  for (unsigned int round = 1;; round++) {
-    // Infinite deadlock backoff loop
-    ResourceClaim claims[] = {{first, 1}, {second, 1}};
-    sbacquire(claims, 2);
+  for (;;) {
+    if (ERRHANDLING == ERRHANDLENONE) {
+      acquire(first, 1);
+      acquire(second, 1);
+    } else if (ERRHANDLING == ERRHANDLEEXIT) {
+      eacquire(first, 1);
+      eacquire(second, 1);
+    } else if (ERRHANDLING == ERRHANDLEMBAK) {
+      mbacquire(first, 1);
+      mbacquire(second, 1);
+    } else if (ERRHANDLING == ERRHANDLESBAK) {
+      ResourceClaim claims[] = {{first, 1}, {second, 1}};
+      sbacquire(claims, 2);
+    }
 
+    printf("T%d completed a round!\n", pid);
     spin(WORK);
     release_all();
-
-    if (round % 50 == 0) {
-      printf("T%d: %u rounds, %u deadlocks avoided\n", pid, round, avoided);
-    }
   }
 }
 

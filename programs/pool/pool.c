@@ -4,12 +4,23 @@
 int main() {
   int pid = getpid();
 
-  // Infinite deadlock backoff loop
-  ResourceClaim claims[] = {{0, 1}, {0, 1}};
-  sbacquire(claims, 2);
+  for (;;) {
+    if (ERRHANDLING == ERRHANDLENONE) {
+      acquire(0, 2);
+    } else if (ERRHANDLING == ERRHANDLEEXIT) {
+      eacquire(0, 2);
+    } else if (ERRHANDLING == ERRHANDLEMBAK) {
+      mbacquire(0, 2);
+    } else if (ERRHANDLING == ERRHANDLESBAK) {
+      ResourceClaim claims[] = {{0, 1}, {0, 1}};
+      sbacquire(claims, 2);
+    }
 
-  printf("T%d: got 2 units\n", pid);
-  sleep(10);
-  release_all();
+    printf("T%d completed a round!\n", pid);
+
+    sleep(20);
+    release_all();
+  }
+
   return 0;
 }

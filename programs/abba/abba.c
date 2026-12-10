@@ -8,23 +8,21 @@ int main() {
   int first = (pid % 2 == 0) ? 0 : 1;
   int second = 1 - first;
 
-  for (int round = 1;; round++) {
-    // Infinite deadlock backoff loop
+  for (;;) {
+    // Infinite deadlock backoff loop (can't change because ABBA is timing dependent)
     for (;;) {
       if (lock(first) == 0) {
-        printf("T%d: holding R%d, now wants R%d\n", pid, first, second);
         sleep(20);
         if (lock(second) == 0) {
           break;
         }
       }
-      printf("T%d: would deadlock, backing off\n", pid);
       release_all(); sleep(10 + pid * 5);
     }
 
-    printf("T%d: round %d, got both\n", pid, round);
-    unlock(second);
-    unlock(first);
+    printf("T%d completed a round!\n", pid);
+
+    release_all();
   }
 }
 

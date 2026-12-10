@@ -12,14 +12,29 @@ int main() {
   int left = pid;
   int right = (pid + 1) % PHILOSOPHERS;
 
-  for (int meal = 1;; meal++) {
-    // Infinite deadlock backoff loop
-    ResourceClaim claims[] = {{left, 1}, {right, 1}};
-    sbacquire(claims, 2);
+  for (;;) {
+    if (ERRHANDLING == ERRHANDLENONE) {
+      acquire(left, 1);
+      sleep(10);
+      acquire(right, 1);
+    } else if (ERRHANDLING == ERRHANDLEEXIT) {
+      eacquire(left, 1);
+      sleep(10);
+      eacquire(right, 1);
+    } else if (ERRHANDLING == ERRHANDLEMBAK) {
+      mbacquire(left, 1);
+      sleep(10);
+      mbacquire(right, 1);
+    } else if (ERRHANDLING == ERRHANDLESBAK) {
+      ResourceClaim claims[] = {{left, 1}, {right, 1}};
+      sbacquire(claims, 2);
+    }
 
-    printf("P%d: eating (meal %d)\n", pid, meal);
+    printf("T%d completed a round!\n", pid);
     sleep(30);
     release_all();
     sleep(30 + pid * 7);
   }
+
+  return 0;
 }

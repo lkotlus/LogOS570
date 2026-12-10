@@ -161,3 +161,5 @@ int sbacquire(const ResourceClaim claims[], int len) {
 
   return wticks;
 }
+
+int ERRHANDLING = ERRHANDLESBAK;

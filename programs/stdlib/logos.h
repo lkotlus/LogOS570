@@ -5,6 +5,12 @@
 #include <stddef.h>
 
 #define EDEADLK 10
+#define ERRHANDLENONE 0
+#define ERRHANDLEEXIT 1
+#define ERRHANDLEMBAK 2
+#define ERRHANDLESBAK 3
+
+extern int ERRHANDLING;
 
 typedef struct {
   int id;

@@ -113,7 +113,7 @@ void* memcpy(void* dest, const void* src, size_t len) {
 // Exit on failed acquire attempt, returns exit code of acquire().
 int eacquire(int id, int count) {
   int code = acquire(id, count);
-  if (acquire(id, count) == -EDEADLK) exit(-1);
+  if (code == -EDEADLK) exit(-1);
   return code;
 }
 
@@ -163,4 +163,31 @@ int sbacquire(const ResourceClaim claims[], int len) {
   }
 
   return wticks;
+}
+
+int acquire_all(const ResourceClaim claims[], int len, unsigned int gap) {
+  if (ERRHANDLING == ERRHANDLESBAK) {
+    int code = sbacquire(claims, len);
+    return code < 0 ? code : 0;
+  }
+
+  for (int i = 0; i < len; i++) {
+    int code;
+    if (ERRHANDLING == ERRHANDLEEXIT) {
+      code = eacquire(claims[i].id, claims[i].count);
+    } else if (ERRHANDLING == ERRHANDLEMBAK) {
+      code = mbacquire(claims[i].id, claims[i].count);
+    } else {
+      code = acquire(claims[i].id, claims[i].count);
+    }
+
+    if (code < 0) {
+      release_all();
+      return code;
+    }
+    if (gap && i < len - 1) {
+      sleep(gap);
+    }
+  }
+  return 0;
 }

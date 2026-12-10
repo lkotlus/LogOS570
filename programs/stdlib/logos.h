@@ -21,12 +21,13 @@ typedef struct {
 void print(const char* str);
 int sleep(unsigned int ticks);  // 100 ticks = 1 second, sleep(0) yields
 int getpid();
-int acquire(int id, int count);                      // No error handling
-int eacquire(int id, int count);                     // Exit if the first attempt fails
-int mbacquire(int id, int count);                    // Multiplicative backoff
-int sbacquire(const ResourceClaim claim[], int len); // Surrender + backoff
-int release(int id, int count);                      // 0 or -error
-int release_all(); // give back every unit of every resource
+int acquire(int id, int count);                                           // No error handling
+int eacquire(int id, int count);                                          // Exit if the first attempt fails
+int mbacquire(int id, int count);                                         // Multiplicative backoff
+int sbacquire(const ResourceClaim claim[], int len);                      // Surrender + backoff
+int acquire_all(const ResourceClaim claims[], int len, unsigned int gap); // Handle what to do
+int release(int id, int count);                                           // 0 or -error
+int release_all();                                                        // give back every unit of every resource
 
 // Mutex shorthand
 static inline int lock(int id) { return acquire(id, 1); }

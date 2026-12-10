@@ -9,25 +9,13 @@
 
 int main() {
   int pid = getpid();
-  int left = pid;
-  int right = (pid + 1) % PHILOSOPHERS;
+  ResourceClaim claims[] = {{pid, 1}, {(pid+1) % PHILOSOPHERS, 1}};
 
   for (;;) {
-    if (ERRHANDLING == ERRHANDLENONE) {
-      acquire(left, 1);
-      sleep(10);
-      acquire(right, 1);
-    } else if (ERRHANDLING == ERRHANDLEEXIT) {
-      eacquire(left, 1);
-      sleep(10);
-      eacquire(right, 1);
-    } else if (ERRHANDLING == ERRHANDLEMBAK) {
-      mbacquire(left, 1);
-      sleep(10);
-      mbacquire(right, 1);
-    } else if (ERRHANDLING == ERRHANDLESBAK) {
-      ResourceClaim claims[] = {{left, 1}, {right, 1}};
-      sbacquire(claims, 2);
+    int code = acquire_all(claims, 2, 10);
+    if (code < 0) {
+      sleep(30 + pid * 7);
+      continue;
     }
 
     printf("T%d completed a round!\n", pid);

@@ -19,7 +19,7 @@ int main() {
         }
       }
       printf("T%d: would deadlock, backing off\n", pid);
-      backoff(10 + pid * 5);
+      release_all(); sleep(10 + pid * 5);
     }
 
     printf("T%d: round %d, got both\n", pid, round);

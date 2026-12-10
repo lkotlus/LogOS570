@@ -14,22 +14,12 @@ int main() {
 
   for (int meal = 1;; meal++) {
     // Infinite deadlock backoff loop
-    for (;;) {
-      if (lock(left) == 0) {
-        printf("P%d: took fork %d, wants fork %d\n", pid, left, right);
-        sleep(20);
-        if (lock(right) == 0) {
-          break;
-        }
-      }
-      printf("P%d: would deadlock, putting fork %d down\n", pid, left);
-      backoff(15 + pid * 5);
-    }
+    ResourceClaim claims[] = {{left, 1}, {right, 1}};
+    sbacquire(claims, 2);
 
     printf("P%d: eating (meal %d)\n", pid, meal);
     sleep(30);
-    unlock(right);
-    unlock(left);
+    release_all();
     sleep(30 + pid * 7);
   }
 }

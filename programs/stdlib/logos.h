@@ -6,12 +6,20 @@
 
 #define EDEADLK 10
 
+typedef struct {
+  int id;
+  int count;
+} ResourceClaim;
+
 // Syscalls (stdlib/syscalls.asm)
 void print(const char* str);
 int sleep(unsigned int ticks);  // 100 ticks = 1 second, sleep(0) yields
 int getpid();
-int acquire(int id, int count);  // Blocks until all required units are ours
-int release(int id, int count);  // 0 or -error
+int acquire(int id, int count);                      // No error handling
+int eacquire(int id, int count);                     // Exit if the first attempt fails
+int mbacquire(int id, int count);                    // Multiplicative backoff
+int sbacquire(const ResourceClaim claim[], int len); // Surrender + backoff
+int release(int id, int count);                      // 0 or -error
 int release_all(); // give back every unit of every resource
 
 // Mutex shorthand

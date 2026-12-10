@@ -15,20 +15,11 @@ int main() {
 
   for (unsigned int round = 1;; round++) {
     // Infinite deadlock backoff loop
-    for (;;) {
-      if (lock(first) == 0) {
-        spin(WINDOW);
-        if (lock(second) == 0) {
-          break;
-        }
-      }
-      avoided++;
-      backoff(1 + pid);
-    }
+    ResourceClaim claims[] = {{first, 1}, {second, 1}};
+    sbacquire(claims, 2);
 
     spin(WORK);
-    unlock(second);
-    unlock(first);
+    release_all();
 
     if (round % 50 == 0) {
       printf("T%d: %u rounds, %u deadlocks avoided\n", pid, round, avoided);

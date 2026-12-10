@@ -110,8 +110,54 @@ void* memcpy(void* dest, const void* src, size_t len) {
   return dest;
 }
 
-// Backoff for deadlock prevention
-void backoff(unsigned int ticks) {
-  release_all();
-  sleep(ticks);
+// Exit on failed acquire attempt, returns exit code of acquire().
+int eacquire(int id, int count) {
+  int code = acquire(id, count);
+  if (acquire(id, count) == -EDEADLK) exit(-1);
+  return code;
+}
+
+// Multiplicative backoff, returns number of ticks waited OR 
+// error status code of acquire() if negative.
+int mbacquire(int id, int count) {
+  int t = 5*getpid();
+  int wticks = 0;
+  
+    for (;;) {
+      int code = acquire(id, count);
+
+      if (code == 0) break;
+      if (code == -EDEADLK) {
+        sleep(t);
+        wticks += t;
+        t *= 2;
+      }
+
+      return code;
+    }
+
+  return wticks;
+}
+
+int sbacquire(const ResourceClaim claims[], int len) {
+  int pid = getpid();
+  int wticks = 0;
+
+  for (int i = 0; i < len; ++i) {
+    for (;;) {
+      int code = acquire(claims[i].id, claims[i].count);
+
+      if (code == 0) break;
+      if (code == -EDEADLK) {
+        release_all();
+        sleep(10 + 5 * pid);
+        i = 0; 
+        break;
+      }
+
+      return code;
+    }
+  }
+
+  return wticks;
 }

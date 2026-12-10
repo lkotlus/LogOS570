@@ -6,11 +6,17 @@ int main() {
 
   for (;;) {
     if (ERRHANDLING == ERRHANDLENONE) {
-      acquire(0, 2);
+      acquire(0, 1);
+      sleep(10);
+      acquire(0, 1);
     } else if (ERRHANDLING == ERRHANDLEEXIT) {
-      eacquire(0, 2);
+      eacquire(0, 1);
+      sleep(10);
+      eacquire(0, 1);
     } else if (ERRHANDLING == ERRHANDLEMBAK) {
-      mbacquire(0, 2);
+      mbacquire(0, 1);
+      sleep(10);
+      mbacquire(0, 1);
     } else if (ERRHANDLING == ERRHANDLESBAK) {
       ResourceClaim claims[] = {{0, 1}, {0, 1}};
       sbacquire(claims, 2);

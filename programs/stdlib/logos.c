@@ -126,14 +126,16 @@ int mbacquire(int id, int count) {
     for (;;) {
       int code = acquire(id, count);
 
-      if (code == 0) break;
-      if (code == -EDEADLK) {
+      if (code == 0) {
+        break;
+      }
+      else if (code == -EDEADLK) {
         sleep(t);
         wticks += t;
         t *= 2;
+      } else {
+        return code;
       }
-
-      return code;
     }
 
   return wticks;
@@ -151,15 +153,14 @@ int sbacquire(const ResourceClaim claims[], int len) {
       if (code == -EDEADLK) {
         release_all();
         sleep(10 + 5 * pid);
-        i = 0; 
+        i = -1; 
         break;
       }
 
       return code;
     }
+    sleep(10);
   }
 
   return wticks;
 }
-
-int ERRHANDLING = ERRHANDLESBAK;

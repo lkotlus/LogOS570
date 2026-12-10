@@ -15,12 +15,15 @@ int main() {
   for (;;) {
     if (ERRHANDLING == ERRHANDLENONE) {
       acquire(first, 1);
+      sleep(10);
       acquire(second, 1);
     } else if (ERRHANDLING == ERRHANDLEEXIT) {
       eacquire(first, 1);
+      sleep(10);
       eacquire(second, 1);
     } else if (ERRHANDLING == ERRHANDLEMBAK) {
       mbacquire(first, 1);
+      sleep(10);
       mbacquire(second, 1);
     } else if (ERRHANDLING == ERRHANDLESBAK) {
       ResourceClaim claims[] = {{first, 1}, {second, 1}};

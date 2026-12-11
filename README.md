@@ -28,6 +28,25 @@ And to do Dining Philosophers, you would:
 #define LOGOS_SCENARIO LOGOS_SCENARIO_PHILO
 ```
 
+Another configuration to keep in mind is within `programs/stdlib/logos.h`, which determines how `-EDEADLK` errors are handled through the `ERRHANDLING` constant. You can set it to `ERRHANDLENONE` to not have error handling when requesting resources, `ERRHANDLEEXIT` to exit when receiving `-EDEADLK`, `ERRHANDLEMBAK` to perform a multiplicative backoff and retry when receiving `-EDEADLK`, and `ERRHANDLESBAK` to surrender resources and perform a constnat backoff when receiving `-EDEADLK`.
+
+```c
+#define ERRHANDLENONE 0
+#define ERRHANDLEEXIT 1
+#define ERRHANDLEMBAK 2
+#define ERRHANDLESBAK 3
+
+#define ERRHANDLING [HANDLER_HERE]
+```
+
+If you want to use the default error handling set by the constant, use `acquire_all()`. To use a specific method:
+1. Exit: `eacquire()`
+2. Multiplicative backoff: `mbacquire()`
+3. Surrender + backoff: `sbacquire()`
+4. Custom error handling with basic syscall: `acquire()`
+
+You can see the usage of number 4 in `programs/abba/abba.c`, which requires custom handling for exact timing of resource allocation to cause a one-cycle deadlock.
+
 To view the results, `make clean; make`, and then `make run-os`. It is highly important to `make clean` prior to `make`, as `make` does not always account for changes in header files. If you would like to take advantage of QEMU commands such as `pause` and `cont` to pause and continue the VM and observe resource states, use `make run-ossh` to have a QEMU shell.
 
 ### Assignment Compliance

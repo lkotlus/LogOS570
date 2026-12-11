@@ -46,13 +46,14 @@
 #define LOGOS_SCENARIO_CONTROL 0      // 3 tasks: never deadlocks
 #define LOGOS_SCENARIO_ABBA 1         // 2 tasks: always deadlocks in the first cycle
 #define LOGOS_SCENARIO_RACY 2         // 2 tasks: eventually deadlocks
-#define LOGOS_SCENARIO_PHILO 3        // 5 dining philosophers: 5-task cycle to deadlock
-#define LOGOS_SCENARIO_EXITLOCK 4     // 3 tasks: exit while holding locks to release them
-#define LOGOS_SCENARIO_POOL 5         // 3 tasks: deadlocks with no second resource (3-unit pool)
-#define LOGOS_SCENARIO_SAFECYCLE 6    // 3 tasks: wait-for cycle that isn't deadlock due to multiple resources
+#define LOGOS_SCENARIO_SPINNY 3       // 2 tasks: livelocks with mbacquire() (ERRHANDLEMBAK in user space)
+#define LOGOS_SCENARIO_PHILO 4        // 5 dining philosophers: 5-task cycle to deadlock
+#define LOGOS_SCENARIO_EXITLOCK 5     // 3 tasks: exit while holding locks to release them
+#define LOGOS_SCENARIO_POOL 6         // 3 tasks: deadlocks with no second resource (3-unit pool)
+#define LOGOS_SCENARIO_SAFECYCLE 7    // 3 tasks: wait-for cycle that isn't deadlock due to multiple resources
 
 // STUDENT CHANGE: set the scenario
-#define LOGOS_SCENARIO LOGOS_SCENARIO_POOL
+#define LOGOS_SCENARIO LOGOS_SCENARIO_SPINNY
 
 // STUDENT CHANGE: do we reject deadlock? True 1, false 0.
 #define LOGOS_REJECT_DEADLOCKS 1

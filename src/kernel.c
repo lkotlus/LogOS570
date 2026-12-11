@@ -138,6 +138,7 @@ static struct scenario scenarios[] = {
     {"control", "0:/control.bin", 3, {}},
     {"abba", "0:/abba.bin", 2, {}},
     {"racy", "0:/racy.bin", 2, {}},
+    {"spinny", "0:/spinny.bin", 2, {}},
     {"philo", "0:/philo.bin", 5, {}},
     {"exitlock", "0:/exitlock.bin", 3, {}},
     {"pool", "0:/pool.bin", 3, {[0] = 3}},

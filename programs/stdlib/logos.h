@@ -10,7 +10,7 @@
 #define ERRHANDLEMBAK 2
 #define ERRHANDLESBAK 3
 
-#define ERRHANDLING ERRHANDLEEXIT
+#define ERRHANDLING ERRHANDLEMBAK
 
 typedef struct {
   int id;
